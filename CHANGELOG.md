@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Added a buyer checkout form, cart quantity controls, and a demo countdown.
+- Connected search, keyboard suggestions, price sorting, and home banners to the shop.
+
+### Changed
+- Product cards use a cart action selector and memoization.
+- Cart and checkout totals use the same discounted prices as product cards.
+
 ## [1.0.2] - 2026-11-28
 
 ### Fixed
