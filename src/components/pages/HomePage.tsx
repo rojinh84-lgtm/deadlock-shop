@@ -4,6 +4,8 @@ import { CAROUSELS, carouselProducts } from "../../catalog/carousels";
 import CategoryNav from "../CategoryNav";
 import ProductGrid from "../ProductGrid";
 import CartPanel from "../CartPanel";
+import SaleCountdown from "../SaleCountdown";
+import { HomeBanners, HomePromos } from "../HomeBanners";
 
 const EMPTY: Catalog = { products: [], offers: [], stock: { updatedAt: "", items: {} } };
 
@@ -14,7 +16,10 @@ export default function HomePage() {
 
   return (
     <>
+      <SaleCountdown />
+      {catalog.home && <HomeBanners home={catalog.home} />}
       <CategoryNav />
+      {catalog.home && <HomePromos home={catalog.home} />}
       {CAROUSELS.map((carousel) => (
         <ProductGrid
           key={carousel.id}
@@ -29,7 +34,7 @@ export default function HomePage() {
           onRetry={retry}
         />
       ))}
-      {state.status === "success" && <CartPanel products={catalog.products} />}
+      {state.status === "success" && <CartPanel products={catalog.products} offers={catalog.offers} stock={catalog.stock} />}
     </>
   );
 }
