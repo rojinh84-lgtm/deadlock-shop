@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useCartStore } from "../hooks/useCartStore";
 import ThemeToggle from "./ThemeToggle";
 import SearchForm from "./SearchForm";
+import CartPreview from "./CartPreview";
 const LINKS = [
   { label: "دسته‌بندی‌ها", hash: "categories" },
   { label: "پیشنهاد ویژه", hash: "offers" },
@@ -11,9 +11,6 @@ const LINKS = [
 
 export default function Header() {
   const navigate = useNavigate();
-  const cartCount = useCartStore((state) =>
-    state.lines.reduce((count, line) => count + line.quantity, 0),
-  );
   return (
     <>
       <a href="#main-content" className="skip-link" onClick={(event) => {
@@ -36,11 +33,7 @@ export default function Header() {
           </Link>
           <SearchForm />
           <ThemeToggle />
-          <Link to="/cart" className="cart" aria-label="سبد خرید">
-            <span className="btn-icon" aria-hidden="true">🛒</span>
-            <span className="btn-text">سبد خرید</span>
-            <span className="cart-count">{cartCount.toLocaleString("fa-IR")}</span>
-          </Link>
+          <CartPreview />
         </div>
         <nav className="main-nav" aria-label="منوی اصلی">
           {LINKS.map((link) => <Link key={link.hash} to="/" onClick={(event) => {

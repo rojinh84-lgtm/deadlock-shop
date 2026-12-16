@@ -33,7 +33,7 @@ function ProductCard({
     : product.price;
 
   return (
-    <article className="tent-article">
+    <article className={stockCount === 0 ? "tent-article out-of-stock" : "tent-article"}>
       <Link
         className="product-card-link"
         to="/product/$productId"
