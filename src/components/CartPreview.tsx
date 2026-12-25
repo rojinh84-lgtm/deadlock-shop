@@ -13,6 +13,7 @@ export default function CartPreview() {
   const container = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const count = lines.reduce((total, line) => total + line.quantity, 0);
+  const formattedCount = count.toLocaleString("fa-IR");
 
   function close() {
     setOpen(false);
@@ -42,7 +43,8 @@ export default function CartPreview() {
       onKeyDown={(event) => {
         if (event.key === "Escape" && open) { close(); trigger.current?.focus(); }
       }}>
-      <button ref={trigger} type="button" className="cart" aria-label={`سبد خرید، ${count.toLocaleString("fa-IR")} مورد`}
+      <button ref={trigger} type="button" className="cart" title="سبد خرید"
+        aria-label={`سبد خرید، ${formattedCount} مورد`}
         aria-expanded={open} aria-controls={open ? "cart-preview-panel" : undefined}
         onClick={() => { if (pinned) close(); else { setPinned(true); setOpen(true); } }}>
         <svg className="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -51,8 +53,8 @@ export default function CartPreview() {
           <circle cx="9" cy="20" r="1.5" />
           <circle cx="18" cy="20" r="1.5" />
         </svg>
-        <span className="btn-text">سبد خرید</span>
-        <span className="cart-count">{count.toLocaleString("fa-IR")}</span>
+        <span className="btn-text" aria-hidden="true">سبد خرید</span>
+        <span className="cart-count" aria-hidden="true">{formattedCount}</span>
       </button>
       {open && <div className="cart-preview-position">
         <section id="cart-preview-panel" className="cart-preview-panel" aria-label="خلاصه سبد خرید">

@@ -34,15 +34,14 @@ export default function Header() {
           <SearchForm />
           <div className="header-actions">
             <ThemeToggle />
-            <CartPreview />
             <Link to="/checkout" className="header-checkout" aria-label="تسویه حساب" title="تسویه حساب">
               <svg className="header-checkout-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" />
                 <path d="M9 8h6m-6 4h6" />
               </svg>
-              <span className="header-checkout-label">تسویه حساب</span>
             </Link>
+            <CartPreview />
           </div>
         </div>
         <nav className="main-nav" aria-label="منوی اصلی">
