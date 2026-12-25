@@ -17,7 +17,7 @@ export default function CategoryNav() {
             className="Categories"
           >
             <span className="category-emoji" aria-hidden="true">{category.emoji}</span>
-            <h3>{category.title}</h3>
+            <span className="category-name">{category.title}</span>
           </Link>
         ))}
       </div>
