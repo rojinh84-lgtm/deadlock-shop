@@ -65,9 +65,15 @@ export default function ProductPage() {
       <main className="product-detail-page">
         <Link className="page-back-link" to="/">بازگشت به خانه</Link>
         <article className="product-detail">
-          <div className="product-detail-emoji" aria-hidden="true">{product.emoji}</div>
+          <div className="product-detail-emoji">
+            <span aria-hidden="true">{product.emoji}</span>
+            {offer && (
+              <span className="discount-badge" aria-label={`تخفیف ${offer.percent.toLocaleString("fa-IR")} درصد`}>
+                {offer.percent.toLocaleString("fa-IR")}٪
+              </span>
+            )}
+          </div>
           <div className="product-detail-info">
-            {offer && <span className="discount-badge">{offer.percent.toLocaleString("fa-IR")}٪</span>}
             <h1>{product.name}</h1>
             <p>واحد: {product.unit}</p>
             <p className={stockCount === 0 ? "product-detail-stock is-empty" : "product-detail-stock"}>

@@ -857,8 +857,8 @@ html {
 }
 .product-detail-page {
     max-width: 1000px;
-    margin: 24px auto;
-    padding: 0 16px;
+    margin: 0 auto 24px;
+    padding: 24px 16px 0;
 }
 .product-detail {
     position: relative;
@@ -874,6 +874,7 @@ html {
     box-shadow: 0 12px 28px rgba(37, 53, 31, 0.12);
 }
 .product-detail-emoji {
+    position: relative;
     display: grid;
     min-height: 280px;
     place-items: center;
@@ -881,8 +882,11 @@ html {
     background: var(--card);
     font-size: clamp(100px, 18vw, 170px);
 }
+.product-detail-emoji .discount-badge {
+    top: 12px;
+    inset-inline-start: 12px;
+}
 .product-detail-info {
-    position: relative;
     color: var(--text);
 }
 .product-detail-info h1 {
@@ -1555,13 +1559,15 @@ summary:focus-visible {
 }
 
 @media (max-width: 680px) {
+    .product-detail-page { padding-top: 16px; }
     .product-detail {
         grid-template-columns: 1fr;
-        gap: 20px;
-        padding: 20px;
+        gap: 16px;
+        margin-top: 14px;
+        padding: 16px;
     }
     .product-detail-emoji {
-        min-height: 220px;
+        min-height: 190px;
     }
 }
 
