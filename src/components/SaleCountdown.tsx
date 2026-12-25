@@ -43,8 +43,10 @@ export default function SaleCountdown() {
         <h2 id="sale-title">شمارش معکوس پیشنهاد ویژه</h2>
         <p>زمان‌سنج نمایشی فروشگاه</p>
       </div>
-      <strong role="timer" aria-label="زمان باقی‌مانده" dir="ltr">{minutes}:{seconds}</strong>
-      {remaining === 0 && <button type="button" onClick={restart}>شروع دوباره</button>}
+      <div className="sale-countdown-controls">
+        <strong role="timer" aria-label="زمان باقی‌مانده" dir="ltr">{minutes}:{seconds}</strong>
+        {remaining === 0 && <button type="button" onClick={restart}>شروع دوباره</button>}
+      </div>
     </section>
   );
 }
